@@ -48,6 +48,11 @@ typedef struct {
     lv_style_t toast_warning;
     lv_style_t toast_error;
 #endif
+#if LV_USE_DIALOG
+    lv_style_t dialog;
+    lv_style_t dialog_backdrop;
+    lv_style_t dialog_button;
+#endif
 #if LV_USE_ARC
     lv_style_t arc_line;
     lv_style_t arc_knob;
@@ -149,6 +154,25 @@ static void style_init(my_theme_t * theme)
 
     style_init_reset(&theme->styles.toast_error);
     lv_style_set_bg_color(&theme->styles.toast_error, lv_palette_main(LV_PALETTE_RED));
+#endif
+#if LV_USE_DIALOG
+    style_init_reset(&theme->styles.dialog_backdrop);
+    lv_style_set_bg_opa(&theme->styles.dialog_backdrop, LV_OPA_70);
+    lv_style_set_bg_color(&theme->styles.dialog_backdrop, COLOR_DARK);
+
+    style_init_reset(&theme->styles.dialog);
+    lv_style_set_radius(&theme->styles.dialog, 6);
+    lv_style_set_pad_hor(&theme->styles.dialog, 10);
+    lv_style_set_pad_ver(&theme->styles.dialog, 8);
+    lv_style_set_pad_row(&theme->styles.dialog, 6);
+    lv_style_set_bg_opa(&theme->styles.dialog, LV_OPA_COVER);
+    lv_style_set_bg_color(&theme->styles.dialog, COLOR_WHITE);
+    lv_style_set_text_color(&theme->styles.dialog, COLOR_DIM);
+
+    style_init_reset(&theme->styles.dialog_button);
+    lv_style_set_radius(&theme->styles.dialog_button, 4);
+    lv_style_set_pad_hor(&theme->styles.dialog_button, 10);
+    lv_style_set_pad_ver(&theme->styles.dialog_button, 6);
 #endif
 
 #if LV_USE_ARC
@@ -294,6 +318,33 @@ static void theme_apply(lv_theme_t * th, lv_obj_t * obj)
 #if LV_USE_BUTTON
     else if(lv_obj_check_type(obj, &lv_button_class)) {
         lv_obj_add_style(obj, &theme->styles.dark, 0);
+    }
+#endif
+#if LV_USE_DIALOG
+    else if(lv_obj_check_type(obj, &lv_dialog_backdrop_class)) {
+        lv_obj_add_style(obj, &theme->styles.dialog_backdrop, 0);
+        return;
+    }
+    else if(lv_obj_check_type(obj, &lv_dialog_class)) {
+        lv_obj_add_style(obj, &theme->styles.dialog, 0);
+        return;
+    }
+    else if(lv_obj_check_type(obj, &lv_dialog_header_class)) {
+        return;
+    }
+    else if(lv_obj_check_type(obj, &lv_dialog_content_class)) {
+        lv_obj_add_style(obj, &theme->styles.scrollbar, LV_PART_SCROLLBAR);
+        return;
+    }
+    else if(lv_obj_check_type(obj, &lv_dialog_footer_class)) {
+        return;
+    }
+    else if(lv_obj_check_type(obj, &lv_dialog_button_class)) {
+        lv_obj_add_style(obj, &theme->styles.dialog_button, 0);
+        lv_obj_add_style(obj, &theme->styles.dark, 0);
+        lv_obj_add_style(obj, &theme->styles.light, LV_STATE_USER_2);
+        lv_obj_add_style(obj, &theme->styles.dim, LV_STATE_DISABLED);
+        return;
     }
 #endif
 

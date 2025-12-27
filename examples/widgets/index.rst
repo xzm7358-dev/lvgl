@@ -11,6 +11,7 @@
     canvas
     chart
     checkbox
+    dialog
     dropdown
     image
     imagebutton

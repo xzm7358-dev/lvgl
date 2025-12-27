@@ -785,6 +785,8 @@
 
 #define LV_USE_MENU       1
 
+#define LV_USE_DIALOG     1
+
 #define LV_USE_MSGBOX     1
 
 #define LV_USE_TOAST     1

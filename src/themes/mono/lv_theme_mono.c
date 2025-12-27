@@ -59,6 +59,10 @@ typedef struct {
     lv_style_t toast_warning;
     lv_style_t toast_error;
 #endif
+#if LV_USE_DIALOG
+    lv_style_t dialog_backdrop;
+    lv_style_t dialog;
+#endif
 #if LV_USE_TEXTAREA
     lv_style_t ta_cursor;
 #endif
@@ -194,6 +198,15 @@ static void style_init(my_theme_t * theme, bool dark_bg, const lv_font_t * font)
     lv_style_set_bg_color(&theme->styles.toast_error, COLOR_BG);
     lv_style_set_border_width(&theme->styles.toast_error, BORDER_W_EDIT);
     lv_style_set_border_side(&theme->styles.toast_error, LV_BORDER_SIDE_FULL);
+#endif
+#if LV_USE_DIALOG
+    style_init_reset(&theme->styles.dialog_backdrop);
+    lv_style_set_bg_opa(&theme->styles.dialog_backdrop, LV_OPA_50);
+    lv_style_set_bg_color(&theme->styles.dialog_backdrop, COLOR_FG);
+
+    style_init_reset(&theme->styles.dialog);
+    lv_style_set_pad_row(&theme->styles.dialog, PAD_DEF / 2);
+    lv_style_set_pad_column(&theme->styles.dialog, PAD_DEF);
 #endif
 
 #if LV_USE_TEXTAREA
@@ -551,6 +564,38 @@ static void theme_apply(lv_theme_t * th, lv_obj_t * obj)
 #if LV_USE_MSGBOX
     else if(lv_obj_check_type(obj, &lv_msgbox_class)) {
         lv_obj_add_style(obj, &theme->styles.card, 0);
+        return;
+    }
+#endif
+#if LV_USE_DIALOG
+    else if(lv_obj_check_type(obj, &lv_dialog_backdrop_class)) {
+        lv_obj_add_style(obj, &theme->styles.dialog_backdrop, 0);
+        return;
+    }
+    else if(lv_obj_check_type(obj, &lv_dialog_class)) {
+        lv_obj_add_style(obj, &theme->styles.card, 0);
+        lv_obj_add_style(obj, &theme->styles.dialog, 0);
+        return;
+    }
+    else if(lv_obj_check_type(obj, &lv_dialog_header_class)) {
+        lv_obj_add_style(obj, &theme->styles.pad_gap, 0);
+        return;
+    }
+    else if(lv_obj_check_type(obj, &lv_dialog_content_class)) {
+        lv_obj_add_style(obj, &theme->styles.pad_gap, 0);
+        lv_obj_add_style(obj, &theme->styles.scrollbar, LV_PART_SCROLLBAR);
+        return;
+    }
+    else if(lv_obj_check_type(obj, &lv_dialog_footer_class)) {
+        lv_obj_add_style(obj, &theme->styles.pad_gap, 0);
+        return;
+    }
+    else if(lv_obj_check_type(obj, &lv_dialog_button_class)) {
+        lv_obj_add_style(obj, &theme->styles.card, 0);
+        lv_obj_add_style(obj, &theme->styles.pr, LV_STATE_PRESSED);
+        lv_obj_add_style(obj, &theme->styles.disabled, LV_STATE_DISABLED);
+        lv_obj_add_style(obj, &theme->styles.focus, LV_STATE_FOCUS_KEY);
+        lv_obj_add_style(obj, &theme->styles.inv, LV_STATE_USER_1);
         return;
     }
 #endif

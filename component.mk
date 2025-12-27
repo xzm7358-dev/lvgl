@@ -70,6 +70,7 @@ COMPONENT_SRCDIRS := . \
                   src/widgets/canvas \
                   src/widgets/chart \
                   src/widgets/checkbox \
+                  src/widgets/dialog \
                   src/widgets/colorwheel \
                   src/widgets/dropdown \
                   src/widgets/image \

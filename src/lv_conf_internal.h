@@ -2442,6 +2442,18 @@
     #endif
 #endif
 
+#ifndef LV_USE_DIALOG
+    #ifdef LV_KCONFIG_PRESENT
+        #ifdef CONFIG_LV_USE_DIALOG
+            #define LV_USE_DIALOG CONFIG_LV_USE_DIALOG
+        #else
+            #define LV_USE_DIALOG 0
+        #endif
+    #else
+        #define LV_USE_DIALOG     1
+    #endif
+#endif
+
 #ifndef LV_USE_MSGBOX
     #ifdef LV_KCONFIG_PRESENT
         #ifdef CONFIG_LV_USE_MSGBOX

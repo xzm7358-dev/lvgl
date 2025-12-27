@@ -133,6 +133,11 @@ typedef struct {
     lv_style_t msgbox_backdrop_bg;
 #endif
 
+#if LV_USE_DIALOG
+    lv_style_t dialog_backdrop_bg;
+    lv_style_t dialog;
+#endif
+
 #if LV_USE_TOAST
     lv_style_t toast;
     lv_style_t toast_info;
@@ -568,6 +573,21 @@ static void style_init(my_theme_t * theme)
     style_init_reset(&theme->styles.msgbox_backdrop_bg);
     lv_style_set_bg_color(&theme->styles.msgbox_backdrop_bg, lv_palette_main(LV_PALETTE_GREY));
     lv_style_set_bg_opa(&theme->styles.msgbox_backdrop_bg, LV_OPA_50);
+#endif
+#if LV_USE_DIALOG
+    style_init_reset(&theme->styles.dialog_backdrop_bg);
+    lv_style_set_bg_color(&theme->styles.dialog_backdrop_bg, lv_palette_main(LV_PALETTE_GREY));
+    lv_style_set_bg_opa(&theme->styles.dialog_backdrop_bg, LV_OPA_50);
+
+    style_init_reset(&theme->styles.dialog);
+    lv_style_set_pad_hor(&theme->styles.dialog, PAD_DEF);
+    lv_style_set_pad_ver(&theme->styles.dialog, PAD_SMALL);
+    lv_style_set_pad_row(&theme->styles.dialog, PAD_SMALL);
+    lv_style_set_pad_column(&theme->styles.dialog, PAD_SMALL);
+    lv_style_set_border_width(&theme->styles.dialog, 0);
+    lv_style_set_shadow_width(&theme->styles.dialog, LV_DPX_CALC(theme->disp_dpi, 12));
+    lv_style_set_shadow_color(&theme->styles.dialog, lv_palette_main(LV_PALETTE_GREY));
+    lv_style_set_shadow_opa(&theme->styles.dialog, LV_OPA_30);
 #endif
 #if LV_USE_TOAST
     style_init_reset(&theme->styles.toast);
@@ -1201,6 +1221,43 @@ static void theme_apply(lv_theme_t * th, lv_obj_t * obj)
         lv_obj_add_style(obj, &theme->styles.outline_primary, LV_STATE_FOCUS_KEY);
         lv_obj_add_style(obj, &theme->styles.bg_color_secondary, LV_STATE_CHECKED);
             lv_obj_add_style(obj, &theme->styles.disabled, LV_STATE_DISABLED);
+        return;
+    }
+#endif
+#if LV_USE_DIALOG
+    else if(lv_obj_check_type(obj, &lv_dialog_backdrop_class)) {
+        lv_obj_add_style(obj, &theme->styles.dialog_backdrop_bg, 0);
+        return;
+    }
+    else if(lv_obj_check_type(obj, &lv_dialog_class)) {
+        lv_obj_add_style(obj, &theme->styles.card, 0);
+        lv_obj_add_style(obj, &theme->styles.dialog, 0);
+        return;
+    }
+    else if(lv_obj_check_type(obj, &lv_dialog_header_class)) {
+        lv_obj_add_style(obj, &theme->styles.pad_small, 0);
+        return;
+    }
+    else if(lv_obj_check_type(obj, &lv_dialog_content_class)) {
+        lv_obj_add_style(obj, &theme->styles.scrollbar, LV_PART_SCROLLBAR);
+        lv_obj_add_style(obj, &theme->styles.scrollbar_scrolled, LV_PART_SCROLLBAR | LV_STATE_SCROLLED);
+        lv_obj_add_style(obj, &theme->styles.pad_small, 0);
+        return;
+    }
+    else if(lv_obj_check_type(obj, &lv_dialog_footer_class)) {
+        lv_obj_add_style(obj, &theme->styles.pad_small, 0);
+        return;
+    }
+    else if(lv_obj_check_type(obj, &lv_dialog_button_class)) {
+        lv_obj_add_style(obj, &theme->styles.btn, 0);
+        lv_obj_add_style(obj, &theme->styles.bg_color_grey, 0);
+        lv_obj_add_style(obj, &theme->styles.transition_delayed, 0);
+        lv_obj_add_style(obj, &theme->styles.pressed, LV_STATE_PRESSED);
+        lv_obj_add_style(obj, &theme->styles.transition_normal, LV_STATE_PRESSED);
+        lv_obj_add_style(obj, &theme->styles.outline_primary, LV_STATE_FOCUS_KEY);
+        lv_obj_add_style(obj, &theme->styles.disabled, LV_STATE_DISABLED);
+        lv_obj_add_style(obj, &theme->styles.bg_color_primary, LV_STATE_USER_1);
+        lv_obj_add_style(obj, &theme->styles.bg_color_secondary, LV_STATE_USER_2);
         return;
     }
 #endif
