@@ -28,19 +28,19 @@ void lv_example_form_3(void)
 
     /* Required fields */
     lv_obj_t * ta_username = lv_textarea_create(form);
-    lv_textarea_set_placeholder(ta_username, "Username");
+    lv_textarea_set_placeholder_text(ta_username, "Username");
     lv_obj_t * field1 = lv_form_add_field(section, "Username:", ta_username);
     lv_form_field_set_required(field1, true);
 
     lv_obj_t * ta_password = lv_textarea_create(form);
-    lv_textarea_set_placeholder(ta_password, "Password");
+    lv_textarea_set_placeholder_text(ta_password, "Password");
     lv_textarea_set_password_mode(ta_password, true);
     lv_obj_t * field2 = lv_form_add_field(section, "Password:", ta_password);
     lv_form_field_set_required(field2, true);
 
     /* Optional field */
     lv_obj_t * ta_email = lv_textarea_create(form);
-    lv_textarea_set_placeholder(ta_email, "Optional");
+    lv_textarea_set_placeholder_text(ta_email, "Optional");
     lv_form_add_field(section, "Email:", ta_email);
 
     /* Add submit button */

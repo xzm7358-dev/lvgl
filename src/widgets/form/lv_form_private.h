@@ -58,16 +58,6 @@ struct _lv_form_field_t {
     lv_form_validation_t validation; /* Validation status */
 };
 
-/**
- * Event data for form events
- */
-typedef struct {
-    lv_obj_t * form;                 /* Form object */
-    lv_obj_t * field;                /* Field that triggered the event */
-    const char * value;              /* Current value */
-    bool is_valid;                   /* Validation result */
-} lv_form_event_data_t;
-
 /**********************
  * GLOBAL PROTOTYPES
  **********************/

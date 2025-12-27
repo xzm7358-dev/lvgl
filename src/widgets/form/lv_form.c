@@ -13,8 +13,9 @@
 
 #include "../../misc/lv_assert.h"
 #include "../../core/lv_obj_private.h"
-#include "../../stdlib/lv_string.h"
+#include "../../core/lv_obj.h"
 #include "../../stdlib/lv_sprintf.h"
+#include "../../stdlib/lv_string.h"
 #include "../../misc/lv_event.h"
 #include "../../layouts/lv_layout.h"
 #include "../../layouts/flex/lv_flex.h"
@@ -228,7 +229,7 @@ void lv_form_section_set_title(lv_obj_t * section, const char * title)
     if(label && lv_obj_has_class(label, &lv_label_class)) {
         if(title) {
             lv_label_set_text(label, title);
-            lv_obj_clear_flag(label, LV_OBJ_FLAG_HIDDEN);
+            lv_obj_remove_flag(label, LV_OBJ_FLAG_HIDDEN);
         }
         else {
             lv_obj_add_flag(label, LV_OBJ_FLAG_HIDDEN);
@@ -651,7 +652,7 @@ static void lv_form_field_event(const lv_obj_class_t * class_p, lv_event_t * e)
                     .value = value,
                     .is_valid = (field->validation == LV_FORM_VALIDATION_OK)
                 };
-                lv_event_send(form, LV_EVENT_VALUE_CHANGED, &event_data);
+                lv_obj_send_event(form, LV_EVENT_VALUE_CHANGED, &event_data);
             }
         }
     }
@@ -720,7 +721,7 @@ static void form_submit_event_cb(lv_event_t * e)
     };
 
     /* Send submit event */
-    lv_event_send(form, LV_EVENT_SUBMIT, &event_data);
+    lv_obj_send_event(form, LV_EVENT_SUBMIT, &event_data);
 }
 
 #endif /*LV_USE_FORM*/

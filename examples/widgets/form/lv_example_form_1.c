@@ -16,18 +16,18 @@ void lv_example_form_1(void)
 
     /* Add name field */
     lv_obj_t * ta_name = lv_textarea_create(form);
-    lv_textarea_set_placeholder(ta_name, "Enter your name");
+    lv_textarea_set_placeholder_text(ta_name, "Enter your name");
     lv_form_add_field(section, "Name:", ta_name);
 
     /* Add email field (required) */
     lv_obj_t * ta_email = lv_textarea_create(form);
-    lv_textarea_set_placeholder(ta_email, "Enter your email");
+    lv_textarea_set_placeholder_text(ta_email, "Enter your email");
     lv_obj_t * email_field = lv_form_add_field(section, "Email:", ta_email);
     lv_form_field_set_required(email_field, true);
 
     /* Add phone field */
     lv_obj_t * ta_phone = lv_textarea_create(form);
-    lv_textarea_set_placeholder(ta_phone, "Enter your phone");
+    lv_textarea_set_placeholder_text(ta_phone, "Enter your phone");
     lv_form_add_field(section, "Phone:", ta_phone);
 }
 

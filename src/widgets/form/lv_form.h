@@ -23,7 +23,8 @@ extern "C" {
 /*********************
  *      DEFINES
  *********************/
-
+/* Custom event codes for form widget */
+#define LV_EVENT_SUBMIT (LV_EVENT_LAST + 1)  /**< Form submit event */
 /**********************
  *      TYPEDEFS
  **********************/
@@ -46,10 +47,25 @@ typedef enum {
     LV_FORM_VALIDATION_INVALID,   /**< Field has invalid format */
 } lv_form_validation_t;
 
+/**
+ * Event data for form submit events
+ */
+typedef struct {
+    lv_obj_t * form;                 /* Form object */
+    lv_obj_t * field;                /* Field that triggered the event */
+    const char * value;              /* Current value */
+    bool is_valid;                   /* Validation result */
+} lv_form_event_data_t;
+
 /* Forward declarations */
 struct _lv_form_t;
 struct _lv_form_section_t;
 struct _lv_form_field_t;
+
+/* Type definitions for public API */
+typedef struct _lv_form_t lv_form_t;
+typedef struct _lv_form_section_t lv_form_section_t;
+typedef struct _lv_form_field_t lv_form_field_t;
 
 LV_ATTRIBUTE_EXTERN_DATA extern const lv_obj_class_t lv_form_class;
 LV_ATTRIBUTE_EXTERN_DATA extern const lv_obj_class_t lv_form_section_class;

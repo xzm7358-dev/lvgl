@@ -36,7 +36,7 @@ void lv_example_form_2(void)
 
     lv_obj_t * ta_comments = lv_textarea_create(form);
     lv_textarea_set_one_line(ta_comments, false);
-    lv_textarea_set_placeholder(ta_comments, "Enter your comments");
+    lv_textarea_set_placeholder_text(ta_comments, "Enter your comments");
     lv_obj_set_height(ta_comments, 80);
     lv_form_add_field(sec3, "Message:", ta_comments);
 }
