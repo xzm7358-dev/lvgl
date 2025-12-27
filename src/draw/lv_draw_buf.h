@@ -50,19 +50,19 @@ LV_EXPORT_CONST_INT(LV_STRIDE_AUTO);
 #define LV_DRAW_BUF_DEFINE_STATIC(name, _w, _h, _cf) \
     static LV_ATTRIBUTE_MEM_ALIGN uint8_t buf_##name[LV_DRAW_BUF_SIZE(_w, _h, _cf)]; \
     static lv_draw_buf_t name = { \
-                                  .header = { \
-                                              .magic = LV_IMAGE_HEADER_MAGIC, \
-                                              .cf = (_cf), \
-                                              .flags = LV_IMAGE_FLAGS_MODIFIABLE, \
-                                              .w = (_w), \
-                                              .h = (_h), \
-                                              .stride = LV_DRAW_BUF_STRIDE(_w, _cf), \
-                                              .reserved_2 = 0, \
-                                            }, \
-                                  .data_size = sizeof(buf_##name), \
-                                  .data = buf_##name, \
-                                  .unaligned_data = buf_##name, \
-                                }
+        .header = { \
+            .magic = LV_IMAGE_HEADER_MAGIC, \
+            .cf = (_cf), \
+            .flags = LV_IMAGE_FLAGS_MODIFIABLE, \
+            .w = (_w), \
+            .h = (_h), \
+            .stride = LV_DRAW_BUF_STRIDE(_w, _cf), \
+            .reserved_2 = 0, \
+        }, \
+        .data_size = sizeof(buf_##name), \
+        .data = buf_##name, \
+        .unaligned_data = buf_##name, \
+    }
 
 #define LV_DRAW_BUF_INIT_STATIC(name) \
     do { \

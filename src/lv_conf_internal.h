@@ -2466,6 +2466,18 @@
     #endif
 #endif
 
+#ifndef LV_USE_NAVBAR
+    #ifdef LV_KCONFIG_PRESENT
+        #ifdef CONFIG_LV_USE_NAVBAR
+            #define LV_USE_NAVBAR CONFIG_LV_USE_NAVBAR
+        #else
+            #define LV_USE_NAVBAR 0
+        #endif
+    #else
+        #define LV_USE_NAVBAR     1   /**< Requires: lv_label, lv_button */
+    #endif
+#endif
+
 #ifndef LV_USE_ROLLER
     #ifdef LV_KCONFIG_PRESENT
         #ifdef CONFIG_LV_USE_ROLLER

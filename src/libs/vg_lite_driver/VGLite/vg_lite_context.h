@@ -65,7 +65,7 @@
 #define CMDBUF_SIZE(context)        (context).command_buffer_size
 #define CMDBUF_OFFSET(context)      (context).command_offset[(context).command_buffer_current]
 #define CMDBUF_SWAP(context)        (context).command_buffer_current = \
-                                                                       ((context).command_buffer_current + 1) % CMDBUF_COUNT
+    ((context).command_buffer_current + 1) % CMDBUF_COUNT
 
 /*** Command macros ***/
 #define VG_LITE_END(interrupt)      (0x00000000 | interrupt)

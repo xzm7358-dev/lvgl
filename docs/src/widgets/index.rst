@@ -40,6 +40,7 @@ All Widgets
     lottie
     menu
     msgbox
+    navbar
     roller
     scale
     slider

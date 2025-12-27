@@ -1250,7 +1250,7 @@
 
         /*===================
         * DEMO USAGE
-        ====================*/
+====================*/
 
         /** Show some widgets. This might be required to increase `LV_MEM_SIZE`. */
         #define LV_USE_DEMO_WIDGETS 0

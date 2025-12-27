@@ -25,19 +25,19 @@ void lv_example_msgbox_3(void)
 
     lv_obj_t * label = lv_label_create(lv_screen_active());
     lv_label_set_text(label, "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
-                      " Ut orci mauris, placerat et euismod eu, ullamcorper eget massa. "
-                      "Suspendisse sodales vitae augue ut vestibulum. "
-                      "Nunc fringilla leo ut tellus consectetur tincidunt. "
-                      "Quisque eu tortor semper odio aliquet congue egestas ac massa. "
-                      "Phasellus elit lectus, finibus tempor augue in, elementum lobortis nisl. "
-                      "Donec tristique lorem et tincidunt faucibus.\n\n"
-                      "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
-                      " Ut orci mauris, placerat et euismod eu, ullamcorper eget massa. "
-                      "Suspendisse sodales vitae augue ut vestibulum. "
-                      "Nunc fringilla leo ut tellus consectetur tincidunt. "
-                      "Quisque eu tortor semper odio aliquet congue egestas ac massa. "
-                      "Phasellus elit lectus, finibus tempor augue in, elementum lobortis nisl. "
-                      "Donec tristique lorem et tincidunt faucibus.");
+                             " Ut orci mauris, placerat et euismod eu, ullamcorper eget massa. "
+                             "Suspendisse sodales vitae augue ut vestibulum. "
+                             "Nunc fringilla leo ut tellus consectetur tincidunt. "
+                             "Quisque eu tortor semper odio aliquet congue egestas ac massa. "
+                             "Phasellus elit lectus, finibus tempor augue in, elementum lobortis nisl. "
+                             "Donec tristique lorem et tincidunt faucibus.\n\n"
+                             "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+                             " Ut orci mauris, placerat et euismod eu, ullamcorper eget massa. "
+                             "Suspendisse sodales vitae augue ut vestibulum. "
+                             "Nunc fringilla leo ut tellus consectetur tincidunt. "
+                             "Quisque eu tortor semper odio aliquet congue egestas ac massa. "
+                             "Phasellus elit lectus, finibus tempor augue in, elementum lobortis nisl. "
+                             "Donec tristique lorem et tincidunt faucibus.");
 
     lv_obj_set_width(label, lv_pct(60));
     lv_obj_center(label);
@@ -46,7 +46,7 @@ void lv_example_msgbox_3(void)
     lv_obj_t * msgbox1 = lv_msgbox_create(lv_layer_top());
     lv_msgbox_add_title(msgbox1, "Setting");
     lv_msgbox_add_text(msgbox1, "Hello!\n\n"
-                       "Scroll the text in the background to see how it behaves.");
+                                "Scroll the text in the background to see how it behaves.");
 
     /*Just a little styling on the message box*/
     lv_obj_set_style_bg_opa(msgbox1, LV_OPA_40, 0);
