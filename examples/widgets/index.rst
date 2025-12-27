@@ -33,4 +33,5 @@
     tabview
     textarea
     tileview
+    toast
     win

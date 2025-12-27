@@ -41,6 +41,13 @@ typedef struct {
     lv_style_t dark;
     lv_style_t dim;
     lv_style_t scrollbar;
+#if LV_USE_TOAST
+    lv_style_t toast;
+    lv_style_t toast_info;
+    lv_style_t toast_success;
+    lv_style_t toast_warning;
+    lv_style_t toast_error;
+#endif
 #if LV_USE_ARC
     lv_style_t arc_line;
     lv_style_t arc_knob;
@@ -120,6 +127,29 @@ static void style_init(my_theme_t * theme)
     lv_style_set_line_color(&theme->styles.dim, COLOR_DIM);
     lv_style_set_arc_width(&theme->styles.dim, 2);
     lv_style_set_arc_color(&theme->styles.dim, COLOR_DIM);
+
+#if LV_USE_TOAST
+    style_init_reset(&theme->styles.toast);
+    lv_style_set_radius(&theme->styles.toast, 6);
+    lv_style_set_pad_hor(&theme->styles.toast, 10);
+    lv_style_set_pad_ver(&theme->styles.toast, 6);
+    lv_style_set_pad_column(&theme->styles.toast, 8);
+    lv_style_set_bg_opa(&theme->styles.toast, LV_OPA_COVER);
+    lv_style_set_text_color(&theme->styles.toast, COLOR_WHITE);
+    lv_style_set_border_width(&theme->styles.toast, 0);
+
+    style_init_reset(&theme->styles.toast_info);
+    lv_style_set_bg_color(&theme->styles.toast_info, lv_palette_main(LV_PALETTE_BLUE));
+
+    style_init_reset(&theme->styles.toast_success);
+    lv_style_set_bg_color(&theme->styles.toast_success, lv_palette_main(LV_PALETTE_GREEN));
+
+    style_init_reset(&theme->styles.toast_warning);
+    lv_style_set_bg_color(&theme->styles.toast_warning, lv_palette_main(LV_PALETTE_ORANGE));
+
+    style_init_reset(&theme->styles.toast_error);
+    lv_style_set_bg_color(&theme->styles.toast_error, lv_palette_main(LV_PALETTE_RED));
+#endif
 
 #if LV_USE_ARC
     style_init_reset(&theme->styles.arc_line);
@@ -410,6 +440,20 @@ static void theme_apply(lv_theme_t * th, lv_obj_t * obj)
 #if LV_USE_MSGBOX
     else if(lv_obj_check_type(obj, &lv_msgbox_class)) {
         lv_obj_add_style(obj, &theme->styles.light, 0);
+        return;
+    }
+#endif
+#if LV_USE_TOAST
+    else if(lv_obj_check_type(obj, &lv_toast_class)) {
+        lv_obj_add_style(obj, &theme->styles.toast, 0);
+        lv_obj_add_style(obj, &theme->styles.toast_info, LV_STATE_USER_1);
+        lv_obj_add_style(obj, &theme->styles.toast_success, LV_STATE_USER_2);
+        lv_obj_add_style(obj, &theme->styles.toast_warning, LV_STATE_USER_3);
+        lv_obj_add_style(obj, &theme->styles.toast_error, LV_STATE_USER_4);
+        return;
+    }
+    else if(lv_obj_check_type(obj, &lv_toast_icon_class) ||
+            lv_obj_check_type(obj, &lv_toast_text_class)) {
         return;
     }
 #endif

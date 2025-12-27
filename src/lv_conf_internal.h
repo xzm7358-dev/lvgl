@@ -2454,6 +2454,27 @@
     #endif
 #endif
 
+#ifndef LV_USE_TOAST
+    #ifdef LV_KCONFIG_PRESENT
+        #ifdef CONFIG_LV_USE_TOAST
+            #define LV_USE_TOAST CONFIG_LV_USE_TOAST
+        #else
+            #define LV_USE_TOAST 0
+        #endif
+    #else
+        #define LV_USE_TOAST     1
+    #endif
+#endif
+#if LV_USE_TOAST != 0
+    #ifndef LV_TOAST_DEFAULT_TIMEOUT
+        #ifdef CONFIG_LV_TOAST_DEFAULT_TIMEOUT
+            #define LV_TOAST_DEFAULT_TIMEOUT CONFIG_LV_TOAST_DEFAULT_TIMEOUT
+        #else
+            #define LV_TOAST_DEFAULT_TIMEOUT 3000 /**< [ms] */
+        #endif
+    #endif
+#endif
+
 #ifndef LV_USE_ROLLER
     #ifdef LV_KCONFIG_PRESENT
         #ifdef CONFIG_LV_USE_ROLLER

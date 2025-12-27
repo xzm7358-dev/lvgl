@@ -1250,6 +1250,14 @@ menu "LVGL configuration"
 		config LV_USE_MSGBOX
 			bool "Msgbox"
 			default y if !LV_CONF_MINIMAL
+		config LV_USE_TOAST
+			bool "Toast. Requires: lv_label"
+			imply LV_USE_LABEL
+			default y if !LV_CONF_MINIMAL
+		config LV_TOAST_DEFAULT_TIMEOUT
+			int "Toast default timeout [ms]"
+			default 3000
+			depends on LV_USE_TOAST
 		config LV_USE_ROLLER
 			bool "Roller. Requires: lv_label"
 			imply LV_USE_LABEL

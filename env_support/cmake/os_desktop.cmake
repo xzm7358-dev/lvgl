@@ -34,6 +34,7 @@ option(CONFIG_LV_BUILD_DEMOS "Build demos" ON)
 option(CONFIG_LV_BUILD_EXAMPLES "Build examples" ON)
 option(CONFIG_LV_USE_THORVG_INTERNAL "Use the internal version of ThorVG" ON)
 option(CONFIG_LV_USE_PRIVATE_API "If set - install the private headers" OFF)
+option(LV_BUILD_SDL_EXAMPLE "Build SDL2 desktop example runner" OFF)
 
 ############################## BUILD ######################################
 
@@ -250,6 +251,38 @@ if(CONFIG_LV_BUILD_EXAMPLES)
         target_link_libraries(lvgl_examples PRIVATE lvgl)
     endif()
 
+endif()
+
+# Build SDL2 desktop runner
+if(LV_BUILD_SDL_EXAMPLE)
+    if(NOT CONFIG_LV_BUILD_EXAMPLES)
+        message(WARNING "LV_BUILD_SDL_EXAMPLE requires CONFIG_LV_BUILD_EXAMPLES=ON")
+    else()
+        find_package(SDL2 QUIET)
+        if(SDL2_FOUND)
+            add_executable(lvgl_sdl_example ${LVGL_ROOT_DIR}/examples/porting/sdl/lv_sdl_example.c)
+            target_include_directories(lvgl_sdl_example PRIVATE ${LVGL_ROOT_DIR} ${LVGL_ROOT_DIR}/examples)
+
+            if(TARGET SDL2::SDL2)
+                target_link_libraries(lvgl PRIVATE SDL2::SDL2)
+                target_link_libraries(lvgl_sdl_example PRIVATE lvgl lvgl_examples SDL2::SDL2)
+            elseif(TARGET SDL2::SDL2-static)
+                target_link_libraries(lvgl PRIVATE SDL2::SDL2-static)
+                target_link_libraries(lvgl_sdl_example PRIVATE lvgl lvgl_examples SDL2::SDL2-static)
+            else()
+                target_include_directories(lvgl SYSTEM PUBLIC ${SDL2_INCLUDE_DIRS})
+                target_link_libraries(lvgl PRIVATE ${SDL2_LIBRARIES})
+                target_include_directories(lvgl_sdl_example PRIVATE ${SDL2_INCLUDE_DIRS})
+                target_link_libraries(lvgl_sdl_example PRIVATE lvgl lvgl_examples ${SDL2_LIBRARIES})
+            endif()
+
+            if(TARGET SDL2::SDL2main)
+                target_link_libraries(lvgl_sdl_example PRIVATE SDL2::SDL2main)
+            endif()
+        else()
+            message(WARNING "LV_BUILD_SDL_EXAMPLE is ON but SDL2 was not found")
+        endif()
+    endif()
 endif()
 
 # Build LVGL demos library

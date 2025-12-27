@@ -169,6 +169,8 @@ void lv_example_textarea_4(void);
 
 void lv_example_tileview_1(void);
 
+void lv_example_toast_1(void);
+
 void lv_example_win_1(void);
 
 /**********************

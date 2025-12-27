@@ -244,6 +244,8 @@ typedef struct _lv_menu_page_t lv_menu_page_t;
 
 typedef struct _lv_msgbox_t lv_msgbox_t;
 
+typedef struct _lv_toast_t lv_toast_t;
+
 typedef struct _lv_roller_t lv_roller_t;
 
 typedef struct _lv_scale_section_t lv_scale_section_t;

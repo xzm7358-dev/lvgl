@@ -787,6 +787,11 @@
 
 #define LV_USE_MSGBOX     1
 
+#define LV_USE_TOAST     1
+#if LV_USE_TOAST
+    #define LV_TOAST_DEFAULT_TIMEOUT 3000 /**< [ms] */
+#endif
+
 #define LV_USE_ROLLER     1   /**< Requires: lv_label */
 
 #define LV_USE_SCALE      1

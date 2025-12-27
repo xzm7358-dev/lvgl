@@ -133,6 +133,14 @@ typedef struct {
     lv_style_t msgbox_backdrop_bg;
 #endif
 
+#if LV_USE_TOAST
+    lv_style_t toast;
+    lv_style_t toast_info;
+    lv_style_t toast_success;
+    lv_style_t toast_warning;
+    lv_style_t toast_error;
+#endif
+
 #if LV_USE_KEYBOARD
     lv_style_t keyboard_button_bg;
 #endif
@@ -560,6 +568,33 @@ static void style_init(my_theme_t * theme)
     style_init_reset(&theme->styles.msgbox_backdrop_bg);
     lv_style_set_bg_color(&theme->styles.msgbox_backdrop_bg, lv_palette_main(LV_PALETTE_GREY));
     lv_style_set_bg_opa(&theme->styles.msgbox_backdrop_bg, LV_OPA_50);
+#endif
+#if LV_USE_TOAST
+    style_init_reset(&theme->styles.toast);
+    lv_style_set_pad_hor(&theme->styles.toast, PAD_DEF);
+    lv_style_set_pad_ver(&theme->styles.toast, PAD_SMALL);
+    lv_style_set_pad_row(&theme->styles.toast, PAD_TINY);
+    lv_style_set_pad_column(&theme->styles.toast, PAD_SMALL);
+    lv_style_set_border_width(&theme->styles.toast, 0);
+    lv_style_set_shadow_width(&theme->styles.toast, LV_DPX_CALC(theme->disp_dpi, 12));
+    lv_style_set_shadow_color(&theme->styles.toast, lv_palette_main(LV_PALETTE_GREY));
+    lv_style_set_shadow_opa(&theme->styles.toast, LV_OPA_30);
+
+    style_init_reset(&theme->styles.toast_info);
+    lv_style_set_bg_color(&theme->styles.toast_info, lv_palette_main(LV_PALETTE_BLUE));
+    lv_style_set_text_color(&theme->styles.toast_info, lv_color_white());
+
+    style_init_reset(&theme->styles.toast_success);
+    lv_style_set_bg_color(&theme->styles.toast_success, lv_palette_main(LV_PALETTE_GREEN));
+    lv_style_set_text_color(&theme->styles.toast_success, lv_color_white());
+
+    style_init_reset(&theme->styles.toast_warning);
+    lv_style_set_bg_color(&theme->styles.toast_warning, lv_palette_main(LV_PALETTE_ORANGE));
+    lv_style_set_text_color(&theme->styles.toast_warning, lv_color_white());
+
+    style_init_reset(&theme->styles.toast_error);
+    lv_style_set_bg_color(&theme->styles.toast_error, lv_palette_main(LV_PALETTE_RED));
+    lv_style_set_text_color(&theme->styles.toast_error, lv_color_white());
 #endif
 #if LV_USE_KEYBOARD
     style_init_reset(&theme->styles.keyboard_button_bg);
@@ -1165,7 +1200,22 @@ static void theme_apply(lv_theme_t * th, lv_obj_t * obj)
         lv_obj_add_style(obj, &theme->styles.transition_normal, LV_STATE_PRESSED);
         lv_obj_add_style(obj, &theme->styles.outline_primary, LV_STATE_FOCUS_KEY);
         lv_obj_add_style(obj, &theme->styles.bg_color_secondary, LV_STATE_CHECKED);
-        lv_obj_add_style(obj, &theme->styles.disabled, LV_STATE_DISABLED);
+            lv_obj_add_style(obj, &theme->styles.disabled, LV_STATE_DISABLED);
+        return;
+    }
+#endif
+#if LV_USE_TOAST
+    else if(lv_obj_check_type(obj, &lv_toast_class)) {
+        lv_obj_add_style(obj, &theme->styles.card, 0);
+        lv_obj_add_style(obj, &theme->styles.toast, 0);
+        lv_obj_add_style(obj, &theme->styles.toast_info, LV_STATE_USER_1);
+        lv_obj_add_style(obj, &theme->styles.toast_success, LV_STATE_USER_2);
+        lv_obj_add_style(obj, &theme->styles.toast_warning, LV_STATE_USER_3);
+        lv_obj_add_style(obj, &theme->styles.toast_error, LV_STATE_USER_4);
+        return;
+    }
+    else if(lv_obj_check_type(obj, &lv_toast_icon_class) ||
+            lv_obj_check_type(obj, &lv_toast_text_class)) {
         return;
     }
 #endif

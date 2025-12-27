@@ -50,5 +50,6 @@ All Widgets
     tabview
     textarea
     tileview
+    toast
     win
     new_widget
