@@ -138,6 +138,13 @@ typedef struct {
     lv_style_t dialog;
 #endif
 
+#if LV_USE_CAROUSEL
+    lv_style_t carousel;
+    lv_style_t carousel_indicator;
+    lv_style_t carousel_dot;
+    lv_style_t carousel_dot_active;
+#endif
+
 #if LV_USE_TOAST
     lv_style_t toast;
     lv_style_t toast_info;
@@ -588,6 +595,30 @@ static void style_init(my_theme_t * theme)
     lv_style_set_shadow_width(&theme->styles.dialog, LV_DPX_CALC(theme->disp_dpi, 12));
     lv_style_set_shadow_color(&theme->styles.dialog, lv_palette_main(LV_PALETTE_GREY));
     lv_style_set_shadow_opa(&theme->styles.dialog, LV_OPA_30);
+#endif
+#if LV_USE_CAROUSEL
+    style_init_reset(&theme->styles.carousel);
+    lv_style_set_bg_opa(&theme->styles.carousel, LV_OPA_TRANSP);
+    lv_style_set_pad_all(&theme->styles.carousel, 0);
+    lv_style_set_pad_gap(&theme->styles.carousel, 0);
+
+    style_init_reset(&theme->styles.carousel_indicator);
+    lv_style_set_bg_opa(&theme->styles.carousel_indicator, LV_OPA_60);
+    lv_style_set_bg_color(&theme->styles.carousel_indicator, theme->color_card);
+    lv_style_set_radius(&theme->styles.carousel_indicator, LV_RADIUS_CIRCLE);
+    lv_style_set_pad_hor(&theme->styles.carousel_indicator, PAD_TINY);
+    lv_style_set_pad_ver(&theme->styles.carousel_indicator, PAD_TINY);
+    lv_style_set_pad_column(&theme->styles.carousel_indicator, PAD_TINY);
+
+    style_init_reset(&theme->styles.carousel_dot);
+    lv_style_set_radius(&theme->styles.carousel_dot, LV_RADIUS_CIRCLE);
+    lv_style_set_bg_opa(&theme->styles.carousel_dot, LV_OPA_COVER);
+    lv_style_set_bg_color(&theme->styles.carousel_dot, theme->color_grey);
+    lv_style_set_width(&theme->styles.carousel_dot, LV_DPX_CALC(theme->disp_dpi, 6));
+    lv_style_set_height(&theme->styles.carousel_dot, LV_DPX_CALC(theme->disp_dpi, 6));
+
+    style_init_reset(&theme->styles.carousel_dot_active);
+    lv_style_set_bg_color(&theme->styles.carousel_dot_active, lv_palette_main(LV_PALETTE_BLUE));
 #endif
 #if LV_USE_TOAST
     style_init_reset(&theme->styles.toast);
@@ -1221,6 +1252,24 @@ static void theme_apply(lv_theme_t * th, lv_obj_t * obj)
         lv_obj_add_style(obj, &theme->styles.outline_primary, LV_STATE_FOCUS_KEY);
         lv_obj_add_style(obj, &theme->styles.bg_color_secondary, LV_STATE_CHECKED);
             lv_obj_add_style(obj, &theme->styles.disabled, LV_STATE_DISABLED);
+        return;
+    }
+#endif
+#if LV_USE_CAROUSEL
+    else if(lv_obj_check_type(obj, &lv_carousel_class)) {
+        lv_obj_add_style(obj, &theme->styles.carousel, 0);
+        return;
+    }
+    else if(lv_obj_check_type(obj, &lv_carousel_content_class)) {
+        return;
+    }
+    else if(lv_obj_check_type(obj, &lv_carousel_indicator_class)) {
+        lv_obj_add_style(obj, &theme->styles.carousel_indicator, 0);
+        return;
+    }
+    else if(lv_obj_check_type(obj, &lv_carousel_dot_class)) {
+        lv_obj_add_style(obj, &theme->styles.carousel_dot, 0);
+        lv_obj_add_style(obj, &theme->styles.carousel_dot_active, LV_STATE_USER_1);
         return;
     }
 #endif

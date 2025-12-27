@@ -53,6 +53,12 @@ typedef struct {
     lv_style_t dialog_backdrop;
     lv_style_t dialog_button;
 #endif
+#if LV_USE_CAROUSEL
+    lv_style_t carousel;
+    lv_style_t carousel_indicator;
+    lv_style_t carousel_dot;
+    lv_style_t carousel_dot_active;
+#endif
 #if LV_USE_ARC
     lv_style_t arc_line;
     lv_style_t arc_knob;
@@ -173,6 +179,31 @@ static void style_init(my_theme_t * theme)
     lv_style_set_radius(&theme->styles.dialog_button, 4);
     lv_style_set_pad_hor(&theme->styles.dialog_button, 10);
     lv_style_set_pad_ver(&theme->styles.dialog_button, 6);
+#endif
+
+#if LV_USE_CAROUSEL
+    style_init_reset(&theme->styles.carousel);
+    lv_style_set_bg_opa(&theme->styles.carousel, LV_OPA_TRANSP);
+    lv_style_set_pad_all(&theme->styles.carousel, 0);
+    lv_style_set_pad_gap(&theme->styles.carousel, 0);
+
+    style_init_reset(&theme->styles.carousel_indicator);
+    lv_style_set_bg_opa(&theme->styles.carousel_indicator, LV_OPA_80);
+    lv_style_set_bg_color(&theme->styles.carousel_indicator, COLOR_WHITE);
+    lv_style_set_radius(&theme->styles.carousel_indicator, 8);
+    lv_style_set_pad_hor(&theme->styles.carousel_indicator, 6);
+    lv_style_set_pad_ver(&theme->styles.carousel_indicator, 4);
+    lv_style_set_pad_column(&theme->styles.carousel_indicator, 6);
+
+    style_init_reset(&theme->styles.carousel_dot);
+    lv_style_set_radius(&theme->styles.carousel_dot, LV_RADIUS_CIRCLE);
+    lv_style_set_bg_opa(&theme->styles.carousel_dot, LV_OPA_COVER);
+    lv_style_set_bg_color(&theme->styles.carousel_dot, COLOR_DIM);
+    lv_style_set_width(&theme->styles.carousel_dot, 6);
+    lv_style_set_height(&theme->styles.carousel_dot, 6);
+
+    style_init_reset(&theme->styles.carousel_dot_active);
+    lv_style_set_bg_color(&theme->styles.carousel_dot_active, COLOR_DARK);
 #endif
 
 #if LV_USE_ARC
@@ -318,6 +349,24 @@ static void theme_apply(lv_theme_t * th, lv_obj_t * obj)
 #if LV_USE_BUTTON
     else if(lv_obj_check_type(obj, &lv_button_class)) {
         lv_obj_add_style(obj, &theme->styles.dark, 0);
+    }
+#endif
+#if LV_USE_CAROUSEL
+    else if(lv_obj_check_type(obj, &lv_carousel_class)) {
+        lv_obj_add_style(obj, &theme->styles.carousel, 0);
+        return;
+    }
+    else if(lv_obj_check_type(obj, &lv_carousel_content_class)) {
+        return;
+    }
+    else if(lv_obj_check_type(obj, &lv_carousel_indicator_class)) {
+        lv_obj_add_style(obj, &theme->styles.carousel_indicator, 0);
+        return;
+    }
+    else if(lv_obj_check_type(obj, &lv_carousel_dot_class)) {
+        lv_obj_add_style(obj, &theme->styles.carousel_dot, 0);
+        lv_obj_add_style(obj, &theme->styles.carousel_dot_active, LV_STATE_USER_1);
+        return;
     }
 #endif
 #if LV_USE_DIALOG

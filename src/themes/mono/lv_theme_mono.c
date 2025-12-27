@@ -63,6 +63,12 @@ typedef struct {
     lv_style_t dialog_backdrop;
     lv_style_t dialog;
 #endif
+#if LV_USE_CAROUSEL
+    lv_style_t carousel;
+    lv_style_t carousel_indicator;
+    lv_style_t carousel_dot;
+    lv_style_t carousel_dot_active;
+#endif
 #if LV_USE_TEXTAREA
     lv_style_t ta_cursor;
 #endif
@@ -207,6 +213,34 @@ static void style_init(my_theme_t * theme, bool dark_bg, const lv_font_t * font)
     style_init_reset(&theme->styles.dialog);
     lv_style_set_pad_row(&theme->styles.dialog, PAD_DEF / 2);
     lv_style_set_pad_column(&theme->styles.dialog, PAD_DEF);
+#endif
+#if LV_USE_CAROUSEL
+    style_init_reset(&theme->styles.carousel);
+    lv_style_set_bg_opa(&theme->styles.carousel, LV_OPA_TRANSP);
+    lv_style_set_pad_all(&theme->styles.carousel, 0);
+    lv_style_set_pad_gap(&theme->styles.carousel, 0);
+
+    style_init_reset(&theme->styles.carousel_indicator);
+    lv_style_set_bg_opa(&theme->styles.carousel_indicator, LV_OPA_COVER);
+    lv_style_set_bg_color(&theme->styles.carousel_indicator, COLOR_BG);
+    lv_style_set_border_width(&theme->styles.carousel_indicator, BORDER_W_NORMAL);
+    lv_style_set_border_color(&theme->styles.carousel_indicator, COLOR_FG);
+    lv_style_set_radius(&theme->styles.carousel_indicator, LV_RADIUS_CIRCLE);
+    lv_style_set_pad_hor(&theme->styles.carousel_indicator, PAD_DEF / 2);
+    lv_style_set_pad_ver(&theme->styles.carousel_indicator, PAD_DEF / 3);
+    lv_style_set_pad_column(&theme->styles.carousel_indicator, PAD_DEF / 2);
+
+    style_init_reset(&theme->styles.carousel_dot);
+    lv_style_set_radius(&theme->styles.carousel_dot, LV_RADIUS_CIRCLE);
+    lv_style_set_bg_opa(&theme->styles.carousel_dot, LV_OPA_COVER);
+    lv_style_set_bg_color(&theme->styles.carousel_dot, COLOR_FG);
+    lv_style_set_width(&theme->styles.carousel_dot, PAD_DEF);
+    lv_style_set_height(&theme->styles.carousel_dot, PAD_DEF);
+
+    style_init_reset(&theme->styles.carousel_dot_active);
+    lv_style_set_bg_color(&theme->styles.carousel_dot_active, COLOR_BG);
+    lv_style_set_border_width(&theme->styles.carousel_dot_active, BORDER_W_NORMAL);
+    lv_style_set_border_color(&theme->styles.carousel_dot_active, COLOR_FG);
 #endif
 
 #if LV_USE_TEXTAREA
@@ -564,6 +598,24 @@ static void theme_apply(lv_theme_t * th, lv_obj_t * obj)
 #if LV_USE_MSGBOX
     else if(lv_obj_check_type(obj, &lv_msgbox_class)) {
         lv_obj_add_style(obj, &theme->styles.card, 0);
+        return;
+    }
+#endif
+#if LV_USE_CAROUSEL
+    else if(lv_obj_check_type(obj, &lv_carousel_class)) {
+        lv_obj_add_style(obj, &theme->styles.carousel, 0);
+        return;
+    }
+    else if(lv_obj_check_type(obj, &lv_carousel_content_class)) {
+        return;
+    }
+    else if(lv_obj_check_type(obj, &lv_carousel_indicator_class)) {
+        lv_obj_add_style(obj, &theme->styles.carousel_indicator, 0);
+        return;
+    }
+    else if(lv_obj_check_type(obj, &lv_carousel_dot_class)) {
+        lv_obj_add_style(obj, &theme->styles.carousel_dot, 0);
+        lv_obj_add_style(obj, &theme->styles.carousel_dot_active, LV_STATE_USER_1);
         return;
     }
 #endif

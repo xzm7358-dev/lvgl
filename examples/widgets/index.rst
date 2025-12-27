@@ -9,6 +9,7 @@
     buttonmatrix
     calendar
     canvas
+    carousel
     chart
     checkbox
     dialog

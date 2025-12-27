@@ -1194,6 +1194,10 @@ menu "LVGL configuration"
 			bool "Canvas. Requires: lv_image"
 			imply LV_USE_IMAGE
 			default y if !LV_CONF_MINIMAL
+		config LV_USE_CAROUSEL
+			bool "Carousel. Requires: lv_flex"
+			imply LV_USE_FLEX
+			default y if !LV_CONF_MINIMAL
 		config LV_USE_CHART
 			bool "Chart"
 			default y if !LV_CONF_MINIMAL

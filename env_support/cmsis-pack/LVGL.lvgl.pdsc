@@ -709,6 +709,7 @@
                 <file category="sourceC"            name="src/widgets/calendar/lv_calendar_header_arrow.c" />
                 <file category="sourceC"            name="src/widgets/calendar/lv_calendar_header_dropdown.c" />
                 <file category="sourceC"            name="src/widgets/canvas/lv_canvas.c" />
+                <file category="sourceC"            name="src/widgets/carousel/lv_carousel.c" />
                 <file category="sourceC"            name="src/widgets/chart/lv_chart.c" />
                 <file category="sourceC"            name="src/widgets/checkbox/lv_checkbox.c" />
                 <file category="sourceC"            name="src/widgets/dropdown/lv_dropdown.c" />

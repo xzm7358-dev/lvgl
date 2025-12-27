@@ -65,6 +65,8 @@ void lv_example_canvas_10(void);
 void lv_example_canvas_11(void);
 void lv_example_canvas_12(void);
 
+void lv_example_carousel_1(void);
+
 void lv_example_chart_1(void);
 void lv_example_chart_2(void);
 void lv_example_chart_3(void);

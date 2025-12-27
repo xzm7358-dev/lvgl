@@ -68,6 +68,7 @@ COMPONENT_SRCDIRS := . \
                   src/widgets/buttonmatrix \
                   src/widgets/calendar \
                   src/widgets/canvas \
+                  src/widgets/carousel \
                   src/widgets/chart \
                   src/widgets/checkbox \
                   src/widgets/dialog \
